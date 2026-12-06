@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | AI Skill Gap Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263247;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 28px;
+            color: #172554;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #172554;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .score-box {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-box h4 {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .score-box p {
+            font-size: 27px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-top: 8px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .matched {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .skill-section {
+            margin-bottom: 20px;
+        }
+
+        .skill-section h4 {
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        .proficiency-item,
+        .recommendation-item {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-item h4 {
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+
+        .priority {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .week {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .week h4 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .week ul {
+            padding-left: 22px;
+        }
+
+        .week li {
+            margin: 5px 0;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-grid img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chart-grid h4 {
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        .button-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #172554;
+        }
+
+        .disclaimer {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #172554;
+            color: #cbd5e1;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Skill Gap Analyzer</h1>
+    <p>Career Readiness Assessment Report</p>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h2>Your Analysis Results</h2>
+        <p>Here is your personalized career skill gap analysis.</p>
+    </div>
+
+    <!-- CAREER READINESS -->
+    <section class="card">
+        <h3>Career Readiness Overview</h3>
+
+        <p><strong>Target Career:</strong> {{ analysis.job_role }}</p>
+
+        <br>
+
+        <div class="score-grid">
+
+            <div class="score-box">
+                <h4>Career Readiness</h4>
+                <p>{{ analysis.readiness_score }}%</p>
+            </div>
+
+            <div class="score-box">
+                <h4>Readiness Level</h4>
+                <p style="font-size: 20px;">
+                    {{ analysis.readiness_level }}
+                </p>
+            </div>
+
+            <div class="score-box">
+                <h4>Skills Identified</h4>
+                <p>{{ analysis.student_skills|length }}</p>
+            </div>
+
+            <div class="score-box">
+                <h4>Average Proficiency</h4>
+                <p>{{ analysis.proficiency_score }}%</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- REQUIRED SKILLS -->
+    <section class="card">
+        <h3>Required Skill Analysis</h3>
+
+        <div class="skill-section">
+            <h4>Matched Required Skills</h4>
+
+            <div class="skill-list">
+                {% for skill in analysis.matched_required %}
+                    <span class="skill matched">{{ skill }}</span>
+                {% else %}
+                    <p>No required skills matched.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="skill-section">
+            <h4>Missing Required Skills</h4>
+
+            <div class="skill-list">
+                {% for skill in analysis.missing_required %}
+                    <span class="skill missing">{{ skill }}</span>
+                {% else %}
+                    <p>All required skills matched!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PREFERRED SKILLS -->
+    <section class="card">
+        <h3>Preferred Skill Analysis</h3>
+
+        <div class="skill-section">
+            <h4>Matched Preferred Skills</h4>
+
+            <div class="skill-list">
+                {% for skill in analysis.matched_preferred %}
+                    <span class="skill matched">{{ skill }}</span>
+                {% else %}
+                    <p>No preferred skills matched.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="skill-section">
+            <h4>Missing Preferred Skills</h4>
+
+            <div class="skill-list">
+                {% for skill in analysis.missing_preferred %}
+                    <span class="skill missing">{{ skill }}</span>
+                {% else %}
+                    <p>All preferred skills matched!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROFICIENCY -->
+    <section class="card">
+        <h3>Skill Proficiency Assessment</h3>
+
+        {% for skill, details in analysis.proficiency_levels.items() %}
+
+            <div class="proficiency-item">
+                <strong>{{ skill }}</strong>
+
+                <span class="status">
+                    {{ details.level }}
+                </span>
+            </div>
+
+        {% else %}
+            <p>No proficiency information available.</p>
+        {% endfor %}
+    </section>
+
+
+    <!-- RECOMMENDATIONS -->
+    <section class="card">
+        <h3>Personalized Learning Recommendations</h3>
+
+        {% for item in recommendations %}
+
+            <div class="recommendation-item">
+
+                <h4>{{ item.skill }}</h4>
+
+                {% if item.priority == "High" %}
+                    <span class="priority high">High Priority</span>
+                {% else %}
+                    <span class="priority medium">Medium Priority</span>
+                {% endif %}
+
+                <p><strong>Category:</strong> {{ item.category }}</p>
+
+                <p><strong>Why learn it?</strong> {{ item.reason }}</p>
+
+                <p><strong>Recommended action:</strong> {{ item.action }}</p>
+
+            </div>
+
+        {% else %}
+            <p>
+                Excellent! No skill gaps were identified for this career role.
+            </p>
+        {% endfor %}
+    </section>
+
+
+    <!-- LEARNING PLAN -->
+    <section class="card">
+        <h3>Your 3-Week Learning Plan</h3>
+
+        {% for week, skills in learning_plan.items() %}
+
+            <div class="week">
+
+                <h4>{{ week }}</h4>
+
+                {% if skills %}
+
+                    <ul>
+                        {% for skill in skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+
+                    <p>No skills assigned for this week.</p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+            <p>No learning plan available.</p>
+        {% endfor %}
+    </section>
+
+
+    <!-- CHARTS -->
+    <section class="card">
+        <h3>Visual Skill Gap Analysis</h3>
+
+        <div class="chart-grid">
+
+            {% if chart_urls.get("readiness_chart") %}
+                <div>
+                    <h4>Career Readiness Chart</h4>
+                    <img src="{{ chart_urls['readiness_chart'] }}"
+                         alt="Career readiness chart">
+                </div>
+            {% endif %}
+
+            {% if chart_urls.get("skill_comparison_chart") %}
+                <div>
+                    <h4>Skill Comparison Chart</h4>
+                    <img src="{{ chart_urls['skill_comparison_chart'] }}"
+                         alt="Skill comparison chart">
+                </div>
+            {% endif %}
+
+            {% if chart_urls.get("missing_skills_chart") %}
+                <div>
+                    <h4>Missing Skills Chart</h4>
+                    <img src="{{ chart_urls['missing_skills_chart'] }}"
+                         alt="Missing skills chart">
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="card">
+        <h3>Important Note</h3>
+
+        <p class="disclaimer">
+            This assessment uses rule-based skill matching and
+            self-reported proficiency levels. The readiness score
+            represents skill coverage against the selected career role.
+            It is an indicative learning tool and does not guarantee
+            employment or professional competence.
+        </p>
+    </section>
+
+
+    <!-- BUTTONS -->
+    <div class="button-area">
+
+        <a href="{{ url_for('download_report') }}"
+           class="button primary">
+            Download PDF Report
+        </a>
+
+        <a href="{{ url_for('analyze') }}"
+           class="button secondary">
+            Analyze Another Resume
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="button secondary">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>AI Skill Gap Analyzer | Task ID: AI-SS-014</p>
+    <p>Data Alcott Systems</p>
+</footer>
+
+</body>
+</html>

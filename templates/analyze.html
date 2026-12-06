@@ -1,0 +1,218 @@
+?variant="standard" id="63821" title="analyze.html"}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Skills | SkillGap AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        header {
+            background: #171b3b;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #252b59;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #737991;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 22px 0 10px;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9ddeb;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 25px;
+            background: #5264c9;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #394ba9;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .results {
+            background: #edf1ff;
+            padding: 22px;
+            border-radius: 9px;
+            margin-top: 30px;
+        }
+
+        .skill {
+            display: inline-block;
+            background: white;
+            color: #394ba9;
+            padding: 8px 13px;
+            border-radius: 20px;
+            margin: 7px 5px 0 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">SkillGap AI</a>
+</header>
+
+<main class="container">
+
+    <div class="form-card">
+
+        <h1>Analyze Your Skills</h1>
+
+        <p class="description">
+            Enter your resume details or describe your skills.
+            Our system will identify your skills and compare them
+            with your selected career requirements.
+        </p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/analyze" method="POST">
+
+            <label for="resume_text">
+                Resume Text or Skill Description
+            </label>
+
+            <textarea
+                id="resume_text"
+                name="resume_text"
+                placeholder="Example: I know Python, Java, SQL, HTML, CSS, Machine Learning..."
+                required>{{ resume_text or '' }}</textarea>
+
+            <label for="job_role">
+                Select Your Target Career
+            </label>
+
+            <select id="job_role" name="job_role" required>
+
+                <option value="">-- Select a Career --</option>
+
+                {% for role in job_roles %}
+                    <option value="{{ role }}"
+                        {% if selected_role == role %}selected{% endif %}>
+                        {{ role }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Analyze My Skills</button>
+
+        </form>
+
+        {% if student_skills %}
+
+            <div class="results">
+
+                <h2>Skills Identified Successfully!</h2>
+
+                <p style="margin-top: 12px;">
+                    Target Career: <strong>{{ selected_role }}</strong>
+                </p>
+
+                <p style="margin-top: 12px;">
+                    Total Skills Found: <strong>{{ student_skills|length }}</strong>
+                </p>
+
+                <div style="margin-top: 15px;">
+
+                    {% for skill in student_skills %}
+                        <span class="skill">{{ skill }}</span>
+                    {% endfor %}
+
+                </div>
+
+                <p style="margin-top: 18px;">
+                    Your skills have been extracted.
+                    Next, we'll assess your proficiency levels.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

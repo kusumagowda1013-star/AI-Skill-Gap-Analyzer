@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Skill Gap Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        nav {
+            background: #171b3b;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #252b59, #5264c9);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+            font-size: 17px;
+            color: #e1e5ff;
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: white;
+            color: #394ba9;
+            padding: 15px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .start-btn:hover {
+            background: #e9ecff;
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            color: #252b59;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            color: #394ba9;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #737991;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #171b3b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 700px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">SkillGap AI</a>
+
+        <a href="/analyze" class="nav-link">
+            Start Analysis
+        </a>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Discover Your Career Readiness</h1>
+
+        <p>
+            Analyze your existing skills, identify skill gaps
+            and receive personalized learning recommendations
+            to prepare for your dream career.
+        </p>
+
+        <a href="/analyze" class="start-btn">
+            Start Analysis
+        </a>
+
+    </section>
+
+    <section class="features">
+
+        <h2>What Our System Offers</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Skill Extraction</h3>
+
+                <p>
+                    Automatically identify technical and
+                    professional skills from your resume
+                    using Natural Language Processing.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Skill Gap Analysis</h3>
+
+                <p>
+                    Compare your existing skills with
+                    industry requirements for your
+                    selected career.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Learning Recommendations</h3>
+
+                <p>
+                    Receive personalized recommendations
+                    and a structured learning plan to
+                    improve your career readiness.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>AI Skill Gap Analyzer | Task ID: AI-SS-014</p>
+        <p style="margin-top: 8px;">
+            Developed using Python, NLP and Flask
+        </p>
+    </footer>
+
+</body>
+
+</html>

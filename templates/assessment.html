@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Assessment | SkillGap AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        header {
+            background: #171b3b;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #252b59;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #737991;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .role {
+            background: #edf1ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .skill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e8eaf1;
+        }
+
+        .skill-name {
+            font-weight: bold;
+        }
+
+        select {
+            width: 180px;
+            padding: 10px;
+            border: 1px solid #d9ddeb;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        button {
+            margin-top: 28px;
+            background: #5264c9;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #394ba9;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .legend {
+            color: #737991;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 22px;
+            }
+
+            .skill-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">SkillGap AI</a>
+</header>
+
+<main class="container">
+
+    <div class="card">
+
+        <h1>Assess Your Skill Proficiency</h1>
+
+        <p class="description">
+            Your skills have been extracted successfully.
+            Select your current proficiency level for each skill.
+            This helps us understand your existing strengths.
+        </p>
+
+        <div class="role">
+            <strong>Selected Career:</strong>
+            {{ selected_role }}
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/results" method="POST">
+
+            <input
+                type="hidden"
+                name="resume_text"
+                value="{{ resume_text }}"
+            >
+
+            <input
+                type="hidden"
+                name="job_role"
+                value="{{ selected_role }}"
+            >
+
+            <h3>Rate Your Skills</h3>
+
+            {% for skill in student_skills %}
+
+                <div class="skill-row">
+
+                    <span class="skill-name">
+                        {{ skill }}
+                    </span>
+
+                    <select
+                        name="proficiency_{{ skill }}"
+                        required
+                    >
+                        <option value="">
+                            Select Level
+                        </option>
+
+                        <option value="1">
+                            Beginner
+                        </option>
+
+                        <option value="2">
+                            Intermediate
+                        </option>
+
+                        <option value="3">
+                            Advanced
+                        </option>
+
+                    </select>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="legend">
+                <strong>Proficiency Guide</strong><br>
+                Beginner – Basic understanding of the skill.<br>
+                Intermediate – Can use the skill independently.<br>
+                Advanced – Strong knowledge and practical experience.
+            </div>
+
+            <button type="submit">
+                Generate Skill Gap Analysis
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
